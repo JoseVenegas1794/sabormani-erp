@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor Maní | Gestor de Inventario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-mark">
+                <div
+                    style="width: 32px; height: 32px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+                    🥜</div>
+            </div>
+            <div class="brand-text">
+                <span class="brand-name font-headings">SABOR MANÍ</span>
+                <span class="brand-sub text-label-tech" style="color: rgba(255,255,255,0.4);">Plataforma
+                    Industrial</span>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-section-label text-label-tech">Principal</span>
+            <nav class="nav">
+                <a class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+                    <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                </a>
+                <a class="nav-item" data-page="recetas" onclick="showPage('recetas')">
+                    <i data-lucide="book-open"></i><span>Recetas (BoM)</span>
+                </a>
+                <a class="nav-item" data-page="catalogo" onclick="showPage('catalogo')">
+                    <i data-lucide="package"></i><span>Catálogo</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-section-label text-label-tech">Comercial y Distribución</span>
+            <nav class="nav">
+                <a class="nav-item" data-page="clientes" onclick="showPage('clientes')">
+                    <i data-lucide="users"></i><span>Clientes</span>
+                </a>
+                <a class="nav-item" data-page="almacen-comercial" onclick="showPage('almacen-comercial')">
+                    <i data-lucide="store"></i><span>Almacén Comercial</span>
+                </a>
+                <a class="nav-item" data-page="compras" onclick="showPage('compras')">
+                    <i data-lucide="shopping-cart"></i><span>Órdenes de Compra</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-section-label text-label-tech">Reportes Generales</span>
+            <nav class="nav">
+                <a class="nav-item" data-page="reportes" onclick="showPage('reportes')">
+                    <i data-lucide="bar-chart-3"></i><span>Reportes</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-section-label text-label-tech">Sabor Maní Industrial</span>
+            <nav class="nav">
+                <a class="nav-item" data-page="proveedores" onclick="showPage('proveedores')">
+                    <i data-lucide="tractor"></i><span>Proveedores</span>
+                </a>
+                <a class="nav-item" data-page="bascula" onclick="showPage('bascula')">
+                    <i data-lucide="scale"></i><span>Báscula</span>
+                </a>
+                <a class="nav-item" data-page="produccion" onclick="showPage('produccion')">
+                    <i data-lucide="factory"></i><span>Producción Planta</span>
+                    <span class="nav-badge">3</span>
+                </a>
+                <a class="nav-item" data-page="almacen-planta" onclick="showPage('almacen-planta')">
+                    <i data-lucide="warehouse"></i><span>Almacén Planta (MP)</span>
+                </a>
+                <a class="nav-item" data-page="avance" onclick="showPage('avance')">
+                    <i data-lucide="kanban"></i><span>Avances B2B</span>
+                </a>
+                <a class="nav-item" data-page="costeos" onclick="showPage('costeos')">
+                    <i data-lucide="line-chart"></i><span>Costeo y Rentabilidad</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a class="nav-item" onclick="void(0)">
+                <i data-lucide="settings"></i><span>Configuración</span>
+            </a>
+            <div class="user-pill">
+                <div class="user-avatar-ring">
+                    <div class="user-avatar">SM</div>
+                </div>
+                <div class="user-meta">
+                    <span class="user-name">Sabor Maní</span>
+                    <span class="user-role">Administrador</span>
+                </div>
+                <i data-lucide="chevrons-up-down" class="user-toggle"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main" id="main">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" onclick="toggleSidebar()"><i data-lucide="menu"></i></button>
+                <div class="breadcrumb" id="breadcrumb">
+                    <i data-lucide="home" style="width:14px;height:14px;opacity:.5"></i>
+                    <span class="bc-sep">/</span>
+                    <span class="bc-current" id="bcCurrent">Dashboard</span>
+                </div>
+            </div>
+            <div class="topbar-center">
+                <div class="global-search">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Buscar artículos, órdenes, lotes..." id="globalSearch">
+                    <kbd>⌘K</kbd>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <button class="icon-btn" title="Notificaciones">
+                    <i data-lucide="bell"></i>
+                    <span class="pulse-dot"></span>
+                </button>
+                <button class="icon-btn" title="Ayuda"><i data-lucide="help-circle"></i></button>
+                <div class="topbar-divider"></div>
+                <span class="topbar-date" id="currentDate"></span>
+            </div>
+        </header>
+
+        <!-- ==================== DASHBOARD ==================== -->
+        <section class="page active" id="page-dashboard">
+            <div class="page-hero">
+                <div class="hero-text">
+                    <h1>Buen día, <span class="gradient-text">Sabor Maní</span></h1>
+                    <p>Aquí tienes el resumen de tu operación hoy.</p>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn-glass" onclick="showPage('produccion')"><i data-lucide="plus"></i> Nueva
+                        Orden</button>
+                </div>
+            </div>
+
+            <div class="kpi-row">
+                <div class="kpi" data-color="blue">
+                    <div class="kpi-icon-wrap"><i data-lucide="wheat"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label text-label-tech">Cacahuate en Almacén</span>
+                        <div class="kpi-val text-metric">2,450 <small>kg</small></div>
+                        <span class="kpi-delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> 12%
+                            vs mes pasado</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="amber">
+                    <div class="kpi-icon-wrap"><i data-lucide="loader"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label text-label-tech">Órdenes en Proceso</span>
+                        <div class="kpi-val text-metric">3</div>
+                        <span class="kpi-delta neutral"><i data-lucide="minus" style="width:14px;height:14px"></i>
+                            Activas ahora</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="green">
+                    <div class="kpi-icon-wrap"><i data-lucide="package-check"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label text-label-tech">Producto Terminado</span>
+                        <div class="kpi-val text-metric">1,240 <small>pzs</small></div>
+                        <span class="kpi-delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> 8%
+                            vs mes pasado</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="red">
+                    <div class="kpi-icon-wrap"><i data-lucide="alert-triangle"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label text-label-tech">Alertas Activas</span>
+                        <div class="kpi-val text-metric">5</div>
+                        <span class="kpi-delta down"><i data-lucide="trending-down" style="width:14px;height:14px"></i>
+                            3 críticas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2-1">
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i data-lucide="activity" style="width:18px;height:18px"></i> Merma Mensual</h3>
+                        <div class="card-tabs">
+                            <button class="chip active">6 meses</button>
+                            <button class="chip">12 meses</button>
+                        </div>
+                    </div>
+                    <div class="chart-area">
+                        <svg viewBox="0 0 500 180" preserveAspectRatio="none" class="line-chart">
+                            <defs>
+                                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#C4A77D" stop-opacity="0.3" />
+                                    <stop offset="100%" stop-color="#C4A77D" stop-opacity="0" />
+                                </linearGradient>
+                            </defs>
+                            <path
+                                d="M0,140 C60,120 80,130 140,110 C200,90 220,120 280,95 C340,70 380,100 440,80 L500,75 L500,180 L0,180Z"
+                                fill="url(#areaGrad)" />
+                            <polyline points="0,140 80,120 140,110 220,125 280,95 360,100 440,80 500,75" fill="none"
+                                stroke="#C4A77D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <line x1="0" y1="130" x2="500" y2="130" stroke="#3D2B1F" stroke-width="1"
+                                stroke-dasharray="6 4" opacity=".25" />
+                            <text x="490" y="126" fill="#3D2B1F" font-size="10" text-anchor="end" opacity=".4">Meta
+                                2%</text>
+                            <circle cx="280" cy="95" r="5" fill="#C4A77D" stroke="#fff" stroke-width="2" />
+                            <circle cx="440" cy="80" r="5" fill="#C4A77D" stroke="#fff" stroke-width="2" />
+                        </svg>
+                        <div class="chart-x-labels">
+                            <span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i data-lucide="pie-chart" style="width:18px;height:18px"></i> Stock por Categoría</h3>
+                    </div>
+                    <div class="donut-wrap">
+                        <div class="donut-ring">
+                            <svg viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="#E8D5B7" stroke-width="14"
+                                    stroke-dasharray="94 220" stroke-dashoffset="-5" stroke-linecap="round" />
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="#C4A77D" stroke-width="14"
+                                    stroke-dasharray="78 236" stroke-dashoffset="-100" stroke-linecap="round" />
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="#8B6914" stroke-width="14"
+                                    stroke-dasharray="55 259" stroke-dashoffset="-180" stroke-linecap="round" />
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="#3D2B1F" stroke-width="14"
+                                    stroke-dasharray="70 244" stroke-dashoffset="-237" stroke-linecap="round" />
+                            </svg>
+                            <div class="donut-center">
+                                <span class="donut-total">4</span>
+                                <span class="donut-sub">categorías</span>
+                            </div>
+                        </div>
+                        <ul class="donut-legend">
+                            <li><span class="swatch" style="--c:#E8D5B7"></span>Prod. Terminado<strong>42%</strong></li>
+                            <li><span class="swatch" style="--c:#C4A77D"></span>Materia Prima<strong>30%</strong></li>
+                            <li><span class="swatch" style="--c:#8B6914"></span>Empaque<strong>18%</strong></li>
+                            <li><span class="swatch" style="--c:#3D2B1F"></span>Sub-ensamble<strong>10%</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h3><i data-lucide="alert-circle" style="width:18px;height:18px"></i> Alertas de Stock</h3>
+                    <button class="chip">Ver todo</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Artículo</th>
+                                <th>Categoría</th>
+                                <th>Stock Actual</th>
+                                <th>Mínimo</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="flask-round"
+                                            style="width:16px;height:16px;color:var(--amber)"></i> Frascos de vidrio
+                                        500g</div>
+                                </td>
+                                <td><span class="tag purple">Empaque</span></td>
+                                <td>45 pzs</td>
+                                <td>100 pzs</td>
+                                <td><span class="status-pill critical"><i data-lucide="alert-octagon"
+                                            style="width:12px;height:12px"></i> Crítico</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="droplets"
+                                            style="width:16px;height:16px;color:var(--amber)"></i> Azúcar de agave</div>
+                                </td>
+                                <td><span class="tag blue">Materia Prima</span></td>
+                                <td>18 kg</td>
+                                <td>50 kg</td>
+                                <td><span class="status-pill critical"><i data-lucide="alert-octagon"
+                                            style="width:12px;height:12px"></i> Crítico</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="tag"
+                                            style="width:16px;height:16px;color:var(--peanut)"></i> Etiquetas Crema
+                                        Natural</div>
+                                </td>
+                                <td><span class="tag purple">Empaque</span></td>
+                                <td>120 pzs</td>
+                                <td>200 pzs</td>
+                                <td><span class="status-pill warn"><i data-lucide="alert-triangle"
+                                            style="width:12px;height:12px"></i> Bajo</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="container"
+                                            style="width:16px;height:16px;color:var(--peanut)"></i> Cubetas 10kg</div>
+                                </td>
+                                <td><span class="tag purple">Empaque</span></td>
+                                <td>8 pzs</td>
+                                <td>15 pzs</td>
+                                <td><span class="status-pill warn"><i data-lucide="alert-triangle"
+                                            style="width:12px;height:12px"></i> Bajo</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CATÁLOGO ==================== -->
+        <section class="page" id="page-catalogo">
+            <div class="page-head-row">
+                <div>
+                    <h1>Catálogo de Artículos</h1>
+                    <p class="sub">Gestiona tu inventario maestro de materias primas, empaques y productos.</p>
+                </div>
+                <button class="btn-primary" onclick="openModal('modalArticulo')"><i data-lucide="plus"></i> Nuevo
+                    Artículo</button>
+            </div>
+            <div class="toolbar">
+                <div class="filter-group">
+                    <div class="select-wrap"><i data-lucide="filter" style="width:14px;height:14px"></i><select>
+                            <option>Todos los tipos</option>
+                            <option>Materia Prima</option>
+                            <option>Empaque</option>
+                            <option>Sub-ensamble</option>
+                            <option>Producto Terminado</option>
+                        </select></div>
+                    <div class="select-wrap"><i data-lucide="ruler" style="width:14px;height:14px"></i><select>
+                            <option>Todas las unidades</option>
+                            <option>kg</option>
+                            <option>pza</option>
+                            <option>L</option>
+                        </select></div>
+                </div>
+                <div class="search-inline"><i data-lucide="search" style="width:14px;height:14px"></i><input
+                        placeholder="Buscar por nombre o SKU..."></div>
+            </div>
+            <div class="card no-pad">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Artículo</th>
+                                <th>Tipo</th>
+                                <th>Unidad</th>
+                                <th>Stock</th>
+                                <th>Costo Unit.</th>
+                                <th>Menudeo</th>
+                                <th>Medio Mayoreo</th>
+                                <th>Mayoreo</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="mono text-table-sku">MP-001</td>
+                                <td><strong>Cacahuate crudo</strong></td>
+                                <td><span class="tag blue">Materia Prima</span></td>
+                                <td>kg</td>
+                                <td>2,450</td>
+                                <td>$32.00</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver"><i data-lucide="eye"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="mono text-table-sku">MP-002</td>
+                                <td><strong>Azúcar estándar</strong></td>
+                                <td><span class="tag blue">Materia Prima</span></td>
+                                <td>kg</td>
+                                <td>180</td>
+                                <td>$22.00</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver"><i data-lucide="eye"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="mono text-table-sku">MP-003</td>
+                                <td><strong>Azúcar de agave</strong></td>
+                                <td><span class="tag blue">Materia Prima</span></td>
+                                <td>kg</td>
+                                <td>18</td>
+                                <td>$85.00</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver"><i data-lucide="eye"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="mono text-table-sku">EM-001</td>
+                                <td><strong>Frasco vidrio 350g</strong></td>
+                                <td><span class="tag purple">Empaque</span></td>
+                                <td>pza</td>
+                                <td>320</td>
+                                <td>$8.50</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver"><i data-lucide="eye"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="mono text-table-sku">EM-002</td>
+                                <td><strong>Frasco vidrio 500g</strong></td>
+                                <td><span class="tag purple">Empaque</span></td>
+                                <td>pza</td>
+                                <td>45</td>
+                                <td>$12.00</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver"><i data-lucide="eye"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="mono text-table-sku">SE-001</td>
+                                <td><strong>Cacahuate tostado</strong></td>
+                                <td><span class="tag amber">Sub-ensamble</span></td>
+                                <td>kg</td>
+                                <td>580</td>
+                                <td>$38.50</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td style="color:var(--text-light)">-</td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver"><i data-lucide="eye"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="mono text-table-sku">PT-001</td>
+                                <td><strong>Crema de maní natural 350g</strong></td>
+                                <td><span class="tag green">Terminado</span></td>
+                                <td>pza</td>
+                                <td>240</td>
+                                <td>$45.00</td>
+                                <td>$85.00</td>
+                                <td>$75.00 <small
+                                        style="color:var(--text-light);font-size:11px;margin-left:4px">12+</small></td>
+                                <td>$65.00 <small
+                                        style="color:var(--text-light);font-size:11px;margin-left:4px">50+</small></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver"><i data-lucide="eye"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="mono text-table-sku">PT-002</td>
+                                <td><strong>Mazapán clásico 25g</strong></td>
+                                <td><span class="tag green">Terminado</span></td>
+                                <td>pza</td>
+                                <td>1,500</td>
+                                <td>$3.50</td>
+                                <td>$8.00</td>
+                                <td>$6.50 <small
+                                        style="color:var(--text-light);font-size:11px;margin-left:4px">50+</small></td>
+                                <td>$5.00 <small
+                                        style="color:var(--text-light);font-size:11px;margin-left:4px">200+</small></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver"><i data-lucide="eye"></i></button></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== RECETAS ==================== -->
+        <section class="page" id="page-recetas">
+            <div class="page-head-row">
+                <div>
+                    <h1>Recetas <span class="light">(Bill of Materials)</span></h1>
+                    <p class="sub">Define la composición, merma y costeo de cada producto.</p>
+                </div>
+                <button class="btn-primary"><i data-lucide="plus"></i> Nueva Receta</button>
+            </div>
+            <div class="bom-grid">
+                <!-- Card 1 -->
+                <div class="bom-card" onclick="openModal('modalBomDetail')">
+                    <div class="bom-top"><span class="tag amber">Sub-ensamble</span><span
+                            class="status-dot green"></span></div>
+                    <h3>Cacahuate Tostado</h3>
+                    <p class="bom-yield"><i data-lucide="target" style="width:14px;height:14px"></i> Rendimiento:
+                        <strong>100 kg</strong>
+                    </p>
+                    <div class="bom-ingredients">
+                        <div class="ingredient"><span><i data-lucide="circle-dot"
+                                    style="width:12px;height:12px;color:var(--peanut)"></i> Cacahuate crudo</span><span
+                                class="mono">102.04 kg</span></div>
+                    </div>
+                    <div class="bom-merma"><i data-lucide="alert-triangle" style="width:12px;height:12px"></i> Merma: 2%
+                        (2.04 kg)</div>
+                    <div class="bom-footer"><span class="bom-cost"><i data-lucide="banknote"
+                                style="width:14px;height:14px"></i> $3,265.28</span><i data-lucide="arrow-right"
+                            style="width:16px;height:16px;opacity:.4"></i></div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bom-card">
+                    <div class="bom-top"><span class="tag green">Terminado</span><span class="status-dot green"></span>
+                    </div>
+                    <h3>Crema de Maní 350g</h3>
+                    <p class="bom-yield"><i data-lucide="target" style="width:14px;height:14px"></i> Rendimiento:
+                        <strong>50 frascos</strong>
+                    </p>
+                    <div class="bom-ingredients">
+                        <div class="ingredient"><span><i data-lucide="circle-dot"
+                                    style="width:12px;height:12px;color:var(--peanut)"></i> Cacahuate
+                                tostado</span><span class="mono">17.5 kg</span></div>
+                        <div class="ingredient"><span><i data-lucide="circle-dot"
+                                    style="width:12px;height:12px;color:var(--purple)"></i> Frasco vidrio
+                                350g</span><span class="mono">50 pzs</span></div>
+                        <div class="ingredient"><span><i data-lucide="circle-dot"
+                                    style="width:12px;height:12px;color:var(--purple)"></i> Etiqueta 350g</span><span
+                                class="mono">50 pzs</span></div>
+                    </div>
+                    <div class="bom-footer"><span class="bom-cost"><i data-lucide="banknote"
+                                style="width:14px;height:14px"></i> $1,697.50</span><i data-lucide="arrow-right"
+                            style="width:16px;height:16px;opacity:.4"></i></div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bom-card">
+                    <div class="bom-top"><span class="tag green">Terminado</span><span class="status-dot green"></span>
+                    </div>
+                    <h3>Mazapán Clásico 25g</h3>
+                    <p class="bom-yield"><i data-lucide="target" style="width:14px;height:14px"></i> Rendimiento:
+                        <strong>1,000 piezas</strong>
+                    </p>
+                    <div class="bom-ingredients">
+                        <div class="ingredient"><span><i data-lucide="circle-dot"
+                                    style="width:12px;height:12px;color:var(--peanut)"></i> Cacahuate
+                                tostado</span><span class="mono">15 kg</span></div>
+                        <div class="ingredient"><span><i data-lucide="circle-dot"
+                                    style="width:12px;height:12px;color:var(--blue)"></i> Azúcar estándar</span><span
+                                class="mono">10 kg</span></div>
+                        <div class="ingredient"><span><i data-lucide="circle-dot"
+                                    style="width:12px;height:12px;color:var(--purple)"></i> Envoltura
+                                individual</span><span class="mono">1,000 pzs</span></div>
+                    </div>
+                    <div class="bom-footer"><span class="bom-cost"><i data-lucide="banknote"
+                                style="width:14px;height:14px"></i> $1,347.50</span><i data-lucide="arrow-right"
+                            style="width:16px;height:16px;opacity:.4"></i></div>
+                </div>
+                <!-- Card 4 -->
+                <div class="bom-card">
+                    <div class="bom-top"><span class="tag green">Terminado</span><span class="status-dot green"></span>
+                    </div>
+                    <h3>Cubeta Crema 10kg</h3>
+                    <p class="bom-yield"><i data-lucide="target" style="width:14px;height:14px"></i> Rendimiento:
+                        <strong>1 cubeta</strong>
+                    </p>
+                    <div class="bom-ingredients">
+                        <div class="ingredient"><span><i data-lucide="circle-dot"
+                                    style="width:12px;height:12px;color:var(--peanut)"></i> Cacahuate
+                                tostado</span><span class="mono">10 kg</span></div>
+                        <div class="ingredient"><span><i data-lucide="circle-dot"
+                                    style="width:12px;height:12px;color:var(--purple)"></i> Cubeta 10kg</span><span
+                                class="mono">1 pza</span></div>
+                    </div>
+                    <div class="bom-footer"><span class="bom-cost"><i data-lucide="banknote"
+                                style="width:14px;height:14px"></i> $422.00</span><i data-lucide="arrow-right"
+                            style="width:16px;height:16px;opacity:.4"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ALMACÉN COMERCIAL ==================== -->
+        <section class="page" id="page-almacen-comercial">
+            <div class="page-head-row">
+                <div>
+                    <h1>Almacén Comercial <span class="light">(PT y Empaque)</span></h1>
+                    <p class="sub">Control de stock listo para venta mayoreo, medio mayoreo y menudeo.</p>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="openModal('modalEntrada')"><i
+                            data-lucide="arrow-down-to-line"></i> Entrada</button>
+                    <button class="btn-secondary"><i data-lucide="arrow-up-from-line"></i> Salida</button>
+                    <button class="btn-ghost"><i data-lucide="sliders-horizontal"></i> Ajuste</button>
+                </div>
+            </div>
+            <div class="tab-bar">
+                <button class="tab-btn active" onclick="switchTab(event,'tab-mov')"><i data-lucide="arrow-left-right"
+                        style="width:14px;height:14px"></i> Movimientos</button>
+                <button class="tab-btn" onclick="switchTab(event,'tab-stock')"><i data-lucide="bar-chart-2"
+                        style="width:14px;height:14px"></i> Niveles</button>
+            </div>
+            <div class="tab-panel active" id="tab-mov">
+                <div class="card no-pad">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Tipo</th>
+                                    <th>Artículo</th>
+                                    <th>Cantidad</th>
+                                    <th>Lote</th>
+                                    <th>Origen / Destino</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>25/02/2026</td>
+                                    <td><span class="tag green">Entrada</span></td>
+                                    <td>Cacahuate crudo</td>
+                                    <td class="mono">+500 kg</td>
+                                    <td class="mono">LOT-2602-A</td>
+                                    <td>Productores Cerro Agudo</td>
+                                </tr>
+                                <tr>
+                                    <td>24/02/2026</td>
+                                    <td><span class="tag red">Salida</span></td>
+                                    <td>Crema de maní 350g</td>
+                                    <td class="mono">-80 pzs</td>
+                                    <td class="mono">PT-2402-C</td>
+                                    <td>Pedido #1045</td>
+                                </tr>
+                                <tr>
+                                    <td>24/02/2026</td>
+                                    <td><span class="tag blue">Producción</span></td>
+                                    <td>Cacahuate tostado</td>
+                                    <td class="mono">+98 kg</td>
+                                    <td class="mono">SE-2402-B</td>
+                                    <td>Orden OP-031</td>
+                                </tr>
+                                <tr>
+                                    <td>24/02/2026</td>
+                                    <td><span class="tag blue">Producción</span></td>
+                                    <td>Cacahuate crudo</td>
+                                    <td class="mono">-100 kg</td>
+                                    <td class="mono">LOT-2002-A</td>
+                                    <td>Orden OP-031</td>
+                                </tr>
+                                <tr>
+                                    <td>23/02/2026</td>
+                                    <td><span class="tag amber">Ajuste</span></td>
+                                    <td>Frascos vidrio 500g</td>
+                                    <td class="mono">-2 pzs</td>
+                                    <td class="mono">—</td>
+                                    <td>Rotura en almacén</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-panel" id="tab-stock">
+                <div class="stock-grid">
+                    <div class="stock-card">
+                        <div class="stock-head"><span>Cacahuate crudo</span><span class="mono">2,450 / 3,000 kg</span>
+                        </div>
+                        <div class="stock-bar">
+                            <div class="stock-fill" style="--w:82%;--clr:var(--green)"></div>
+                        </div>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-head"><span>Azúcar estándar</span><span class="mono">180 / 300 kg</span></div>
+                        <div class="stock-bar">
+                            <div class="stock-fill" style="--w:60%;--clr:var(--amber)"></div>
+                        </div>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-head"><span>Azúcar de agave</span><span class="mono">18 / 50 kg</span></div>
+                        <div class="stock-bar">
+                            <div class="stock-fill" style="--w:36%;--clr:var(--red)"></div>
+                        </div>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-head"><span>Frascos vidrio 350g</span><span class="mono">320 / 500 pzs</span>
+                        </div>
+                        <div class="stock-bar">
+                            <div class="stock-fill" style="--w:64%;--clr:var(--green)"></div>
+                        </div>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-head"><span>Frascos vidrio 500g</span><span class="mono">45 / 100 pzs</span>
+                        </div>
+                        <div class="stock-bar">
+                            <div class="stock-fill" style="--w:45%;--clr:var(--red)"></div>
+                        </div>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-head"><span>Cubetas 10kg</span><span class="mono">8 / 15 pzs</span></div>
+                        <div class="stock-bar">
+                            <div class="stock-fill" style="--w:53%;--clr:var(--amber)"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ALMACÉN PLANTA ==================== -->
+        <section class="page" id="page-almacen-planta">
+            <div class="page-head-row">
+                <div>
+                    <h1>Almacén Planta <span class="light">(Materia Prima)</span></h1>
+                    <p class="sub">Control estricto de recepción de cacahuate, lotes de campo y mermas por proceso.</p>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="openModal('modalEntrada')"><i
+                            data-lucide="arrow-down-to-line"></i> Ingreso de Lote</button>
+                    <button class="btn-secondary"><i data-lucide="arrow-up-from-line"></i> Movimiento a Línea</button>
+                </div>
+            </div>
+
+            <div class="kpi-row" style="margin-bottom: 24px;">
+                <div class="kpi" data-color="blue">
+                    <div class="kpi-icon-wrap"><i data-lucide="wheat"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Stock Cacahuate en Cáscara</span>
+                        <div class="kpi-val">120.5 <small>t</small></div>
+                        <span class="kpi-delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> +14t
+                            hoy</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="amber">
+                    <div class="kpi-icon-wrap"><i data-lucide="flame"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Stock Tostado / Procesos</span>
+                        <div class="kpi-val">15.2 <small>t</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card no-pad">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha Recepción</th>
+                                <th>Lote / Ticket</th>
+                                <th>Artículo</th>
+                                <th>Cantidad Neto</th>
+                                <th>Proveedor / Origen</th>
+                                <th>Ubicación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>26/02/2026</td>
+                                <td class="mono">LOT-2602-A <br><small style="color:var(--text-3)">TK-0839</small></td>
+                                <td><i data-lucide="wheat" style="width:14px;height:14px;color:var(--peanut)"></i>
+                                    Cacahuate en Cáscara</td>
+                                <td class="mono">22,400 kg</td>
+                                <td>Juan Pérez</td>
+                                <td><span class="tag blue">Patio 1</span></td>
+                            </tr>
+                            <tr>
+                                <td>26/02/2026</td>
+                                <td class="mono">LOT-2602-B <br><small style="color:var(--text-3)">TK-0838</small></td>
+                                <td><i data-lucide="wheat" style="width:14px;height:14px;color:var(--peanut)"></i>
+                                    Cacahuate en Cáscara</td>
+                                <td class="mono">18,900 kg</td>
+                                <td>Ejido El Dorado</td>
+                                <td><span class="tag blue">Patio 2</span></td>
+                            </tr>
+                            <tr>
+                                <td>24/02/2026</td>
+                                <td class="mono">SE-2402-B <br><small style="color:var(--text-3)">OP-031</small></td>
+                                <td><i data-lucide="circle-dot" style="width:14px;height:14px;color:var(--amber)"></i>
+                                    Cacahuate Tostado</td>
+                                <td class="mono">1,450 kg</td>
+                                <td>Línea de Procesamiento 1</td>
+                                <td><span class="tag amber">Silo Temporal</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PRODUCCIÓN ==================== -->
+        <section class="page" id="page-produccion">
+            <div class="page-head-row">
+                <div>
+                    <h1>Órdenes de Producción</h1>
+                    <p class="sub">Controla el proceso de transformación de insumos a producto terminado.</p>
+                </div>
+                <button class="btn-primary" onclick="openModal('modalOrden')"><i data-lucide="plus"></i> Nueva
+                    Orden</button>
+            </div>
+
+            <div class="orders-feed">
+                <!-- Active Order -->
+                <article class="order-card live">
+                    <div class="order-header">
+                        <div class="order-id-block"><span class="order-id">OP-IND-105</span><span
+                                class="order-badge live"><span class="live-dot"></span> En Proceso</span></div>
+                        <span class="order-time"><i data-lucide="clock" style="width:13px;height:13px"></i> Inicio:
+                            26/02 08:00</span>
+                    </div>
+                    <h3>Proceso: Limpieza y Pelado</h3>
+                    <p class="order-target"><i data-lucide="target" style="width:14px;height:14px"></i> Insumo
+                        Principal:
+                        <strong>Lote LOT-2602-A (22,400 kg)</strong>
+                    </p>
+                    <div class="checklist">
+                        <div class="check-item ok"><i data-lucide="check-circle"
+                                style="width:16px;height:16px"></i><span>Cacahuate crudo asignado: 22,400 kg</span>
+                        </div>
+                        <div class="check-item warn"><i data-lucide="info"
+                                style="width:16px;height:16px"></i><span>Merma estimada histórica: 8%</span></div>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="--p:45%"></div><span class="progress-label">45%</span>
+                    </div>
+                    <div class="order-actions"><button class="btn-success"><i data-lucide="check"></i> Registrar Salidas
+                            (Outputs)</button></div>
+                </article>
+
+                <article class="order-card live">
+                    <div class="order-header">
+                        <div class="order-id-block"><span class="order-id">OP-IND-104</span><span
+                                class="order-badge live"><span class="live-dot"></span> En Proceso</span></div>
+                        <span class="order-time"><i data-lucide="clock" style="width:13px;height:13px"></i> Inicio:
+                            26/02 06:30</span>
+                    </div>
+                    <h3>Proceso: Clasificación Óptica</h3>
+                    <p class="order-target"><i data-lucide="target" style="width:14px;height:14px"></i> Insumo
+                        Principal:
+                        <strong>Lote LOT-2502-B Limpio (8,500 kg)</strong>
+                    </p>
+                    <div class="checklist">
+                        <div class="check-item ok"><i data-lucide="check-circle"
+                                style="width:16px;height:16px"></i><span>Cacahuate pelado: 8,500 kg</span></div>
+                        <div class="check-item ok"><i data-lucide="check-circle"
+                                style="width:16px;height:16px"></i><span>Línea 1 Configurada</span></div>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="--p:80%"></div><span class="progress-label">80%</span>
+                    </div>
+                    <div class="order-actions"><button class="btn-success"><i data-lucide="check"></i> Registrar Salidas
+                            (Outputs)</button></div>
+                </article>
+
+                <article class="order-card done">
+                    <div class="order-header">
+                        <div class="order-id-block"><span class="order-id">OP-IND-103</span><span
+                                class="order-badge done"><i data-lucide="check-circle-2"
+                                    style="width:12px;height:12px"></i> Completada</span></div>
+                        <span class="order-time"><i data-lucide="clock" style="width:13px;height:13px"></i> 25/02
+                            18:30</span>
+                    </div>
+                    <h3>Proceso: Limpieza y Clasificación</h3>
+                    <p class="order-target" style="margin-bottom: 12px;"><i data-lucide="target"
+                            style="width:14px;height:14px"></i> Lote Ingresado:
+                        <strong>LOT-2502-C (18,000 kg)</strong>
+                    </p>
+                    <div class="yield-summary">
+                        <div class="yield-row"><span>Enteros 38/42</span><span class="mono">10,500 kg (58.3%)</span>
+                        </div>
+                        <div class="yield-row"><span>Mitades</span><span class="mono">4,100 kg (22.7%)</span></div>
+                        <div class="yield-row"><span>Granillo / Pedacería</span><span class="mono">2,000 kg
+                                (11.1%)</span></div>
+                        <div class="yield-row highlight" style="color:var(--red); font-weight:600;"><span>Merma
+                                (Basura/Polvo)</span><span class="mono">1,400 kg (7.7%)</span></div>
+                        <div class="yield-row highlight" style="margin-top:8px; border-top:1px dashed var(--border);">
+                            <span>Rendimiento Global Neto</span><span class="mono" style="color:var(--green)">92.3%
+                                ✓</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== COSTEOS Y RENTABILIDAD ==================== -->
+        <section class="page" id="page-costeos">
+            <div class="page-head-row">
+                <div>
+                    <h1>Costeo y Rentabilidad</h1>
+                    <p class="sub">Dashboard gerencial de márgenes, mermas y rendimientos industriales.</p>
+                </div>
+                <div class="date-range"><input type="date" value="2026-02-01"><span>→</span><input type="date"
+                        value="2026-02-28"><button class="btn-secondary"><i data-lucide="refresh-cw"
+                            style="width:14px;height:14px"></i> Filtrar</button></div>
+            </div>
+
+            <div class="kpi-row" style="margin-bottom: 24px;">
+                <div class="kpi" data-color="green">
+                    <div class="kpi-icon-wrap"><i data-lucide="pie-chart"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Rentabilidad Neta (Mes)</span>
+                        <div class="kpi-val">22.4%</div>
+                        <span class="kpi-delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i>
+                            +1.2% pts vs Ene</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="blue">
+                    <div class="kpi-icon-wrap"><i data-lucide="activity"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Eficiencia de Molienda</span>
+                        <div class="kpi-val">96.8%</div>
+                        <span class="kpi-delta neutral"><i data-lucide="minus" style="width:14px;height:14px"></i>
+                            Acorde a estándar</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="red">
+                    <div class="kpi-icon-wrap"><i data-lucide="alert-triangle"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Desviación Mermas (Prom)</span>
+                        <div class="kpi-val">3.2%</div>
+                        <span class="kpi-delta up" style="color:var(--red)"><i data-lucide="trending-up"
+                                style="width:14px;height:14px"></i> +0.5% (Precaución)</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="amber">
+                    <div class="kpi-icon-wrap"><i data-lucide="banknote"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Costo Conversión / kg</span>
+                        <div class="kpi-val">$2.45</div>
+                        <span class="kpi-delta down"><i data-lucide="trending-down" style="width:14px;height:14px"></i>
+                            -5% vs Ene</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+                <div class="card no-pad" style="flex:1; min-width:400px;">
+                    <h3 style="padding: 16px 20px; font-size:15px; border-bottom: 1px solid var(--border);"><i
+                            data-lucide="trending-up" style="width:16px;height:16px"></i> Utilidad por Lote Reciente
+                    </h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Lote ID</th>
+                                    <th>Costo M.P.</th>
+                                    <th>Costo Indirecto</th>
+                                    <th>Ingreso Proyectado</th>
+                                    <th>Rentabilidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="mono">LOT-2202-A</td>
+                                    <td>$220,500</td>
+                                    <td>$4,500</td>
+                                    <td>$340,000</td>
+                                    <td><span class="tag green">34%</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="mono">LOT-2402-B</td>
+                                    <td>$189,000</td>
+                                    <td>$2,800</td>
+                                    <td>$275,000</td>
+                                    <td><span class="tag green">30%</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="mono">LOT-2502-A</td>
+                                    <td>$45,000</td>
+                                    <td>$1,500</td>
+                                    <td>$52,000</td>
+                                    <td><span class="tag amber">12%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card" style="flex:1; min-width:300px; display:flex; flex-direction:column;">
+                    <h3 style="margin-bottom: 16px;"><i data-lucide="users" style="width:16px;height:16px"></i> OTIF:
+                        Cumplimiento B2B</h3>
+                    <div
+                        style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align: center; border: 2px dashed rgba(0,0,0,0.05); border-radius: 8px;">
+                        <span style="font-size: 40px; font-weight: 700; color: var(--green);">94%</span>
+                        <span style="color: var(--text-2); font-weight: 500; font-size:16px; margin-top:4px;">Pedidos
+                            Completados a Tiempo</span>
+                        <small style="color: var(--text-3); margin-top:4px;">(47/50 pedidos entregados en fecha)</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== REPORTES ==================== -->
+        <section class="page" id="page-reportes">
+            <div class="page-head-row">
+                <div>
+                    <h1>Reportes y Análisis</h1>
+                    <p class="sub">Inteligencia de negocio para la toma de decisiones.</p>
+                </div>
+                <div class="date-range"><input type="date" value="2026-02-01"><span>→</span><input type="date"
+                        value="2026-02-25"><button class="btn-secondary"><i data-lucide="refresh-cw"
+                            style="width:14px;height:14px"></i> Aplicar</button></div>
+            </div>
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-glow r1"></div><i data-lucide="activity"></i>
+                    <h4>Reporte de Mermas</h4>
+                    <p>Merma real vs esperada por proceso y periodo.</p><button class="btn-ghost">Generar <i
+                            data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                </div>
+                <div class="report-card">
+                    <div class="report-glow r2"></div><i data-lucide="scan-search"></i>
+                    <h4>Trazabilidad</h4>
+                    <p>Rastreo de lotes desde materia prima hasta producto.</p><button class="btn-ghost">Consultar <i
+                            data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                </div>
+                <div class="report-card">
+                    <div class="report-glow r3"></div><i data-lucide="calculator"></i>
+                    <h4>Costeo COGS</h4>
+                    <p>Costo real de producción por producto y lote.</p><button class="btn-ghost">Generar <i
+                            data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                </div>
+                <div class="report-card">
+                    <div class="report-glow r4"></div><i data-lucide="truck"></i>
+                    <h4>Movimientos</h4>
+                    <p>Historial completo de entradas, salidas y ajustes.</p><button class="btn-ghost">Consultar <i
+                            data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                </div>
+                <div class="report-card">
+                    <div class="report-glow r5"></div><i data-lucide="flame"></i>
+                    <h4>Consumo</h4>
+                    <p>Tendencias de consumo de insumos por periodo.</p><button class="btn-ghost">Generar <i
+                            data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                </div>
+                <div class="report-card">
+                    <div class="report-glow r6"></div><i data-lucide="gauge"></i>
+                    <h4>Eficiencia</h4>
+                    <p>Rendimiento, tiempos y desviaciones de producción.</p><button class="btn-ghost">Generar <i
+                            data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CLIENTES ==================== -->
+        <section class="page" id="page-clientes">
+            <div class="page-head-row">
+                <div>
+                    <h1>Clientes</h1>
+                    <p class="sub">Gestiona tu cartera de clientes, contactos y condiciones comerciales.</p>
+                </div>
+                <button class="btn-primary" onclick="openModal('modalCliente')"><i data-lucide="user-plus"></i> Nuevo
+                    Cliente</button>
+            </div>
+            <div class="toolbar">
+                <div class="filter-group">
+                    <div class="select-wrap"><i data-lucide="filter" style="width:14px;height:14px"></i><select>
+                            <option>Todos los tipos</option>
+                            <option>Mayorista</option>
+                            <option>Minorista</option>
+                            <option>Distribuidor</option>
+                            <option>Tienda Online</option>
+                        </select></div>
+                    <div class="select-wrap"><i data-lucide="map-pin" style="width:14px;height:14px"></i><select>
+                            <option>Todas las ciudades</option>
+                            <option>Culiacán</option>
+                            <option>Mazatlán</option>
+                            <option>Los Mochis</option>
+                            <option>CDMX</option>
+                            <option>Guadalajara</option>
+                        </select></div>
+                </div>
+                <div class="search-inline"><i data-lucide="search" style="width:14px;height:14px"></i><input
+                        placeholder="Buscar por nombre, RFC o contacto..."></div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="kpi-row" style="margin-bottom:20px">
+                <div class="kpi" data-color="blue">
+                    <div class="kpi-icon-wrap"><i data-lucide="users"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Total Clientes</span>
+                        <div class="kpi-val">6</div>
+                        <span class="kpi-delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> 2
+                            nuevos este mes</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="green">
+                    <div class="kpi-icon-wrap"><i data-lucide="badge-check"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Clientes Activos</span>
+                        <div class="kpi-val text-metric">5</div>
+                        <span class="kpi-delta neutral"><i data-lucide="minus" style="width:14px;height:14px"></i> 83%
+                            del total</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="amber">
+                    <div class="kpi-icon-wrap"><i data-lucide="banknote"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Ventas del Mes</span>
+                        <div class="kpi-val">$124,500</div>
+                        <span class="kpi-delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> 18%
+                            vs mes pasado</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="red">
+                    <div class="kpi-icon-wrap"><i data-lucide="clock"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Cuentas por Cobrar</span>
+                        <div class="kpi-val">$32,800</div>
+                        <span class="kpi-delta down"><i data-lucide="trending-down" style="width:14px;height:14px"></i>
+                            2 vencidas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card no-pad">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Contacto</th>
+                                <th>RFC</th>
+                                <th>Tipo</th>
+                                <th>Ciudad</th>
+                                <th>Ventas (Mes)</th>
+                                <th>Estado</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="building-2"
+                                            style="width:16px;height:16px;color:var(--peanut)"></i> <strong>Abarrotes
+                                            Don Pepe</strong></div>
+                                </td>
+                                <td>
+                                    <div class="client-contact"><span>José Ramírez</span><span
+                                            class="contact-sub">jose@donpepe.mx</span></div>
+                                </td>
+                                <td class="mono">DPE-210315-AB1</td>
+                                <td><span class="tag green">Mayorista</span></td>
+                                <td>Culiacán</td>
+                                <td class="mono">$42,500</td>
+                                <td><span class="status-pill ok-pill"><i data-lucide="check-circle"
+                                            style="width:12px;height:12px"></i> Activo</span></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"
+                                            onclick="openModal('modalCliente')"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver detalle" onclick="openModal('modalClienteDetail')"><i
+                                                data-lucide="eye"></i></button><button class="icon-btn-sm"
+                                            title="Eliminar"><i data-lucide="trash-2"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="store"
+                                            style="width:16px;height:16px;color:var(--blue)"></i> <strong>Super Natural
+                                            MZT</strong></div>
+                                </td>
+                                <td>
+                                    <div class="client-contact"><span>María García</span><span
+                                            class="contact-sub">maria@supernaturalmzt.com</span></div>
+                                </td>
+                                <td class="mono">SNM-190801-CD2</td>
+                                <td><span class="tag blue">Minorista</span></td>
+                                <td>Mazatlán</td>
+                                <td class="mono">$18,200</td>
+                                <td><span class="status-pill ok-pill"><i data-lucide="check-circle"
+                                            style="width:12px;height:12px"></i> Activo</span></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"
+                                            onclick="openModal('modalCliente')"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver detalle" onclick="openModal('modalClienteDetail')"><i
+                                                data-lucide="eye"></i></button><button class="icon-btn-sm"
+                                            title="Eliminar"><i data-lucide="trash-2"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="truck"
+                                            style="width:16px;height:16px;color:var(--purple)"></i>
+                                        <strong>Distribuidora del Pacífico</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="client-contact"><span>Carlos Mendoza</span><span
+                                            class="contact-sub">carlos@distpacifico.mx</span></div>
+                                </td>
+                                <td class="mono">DPA-180522-EF3</td>
+                                <td><span class="tag purple">Distribuidor</span></td>
+                                <td>Los Mochis</td>
+                                <td class="mono">$35,800</td>
+                                <td><span class="status-pill ok-pill"><i data-lucide="check-circle"
+                                            style="width:12px;height:12px"></i> Activo</span></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"
+                                            onclick="openModal('modalCliente')"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver detalle" onclick="openModal('modalClienteDetail')"><i
+                                                data-lucide="eye"></i></button><button class="icon-btn-sm"
+                                            title="Eliminar"><i data-lucide="trash-2"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="globe"
+                                            style="width:16px;height:16px;color:var(--amber)"></i> <strong>Tienda Sabor
+                                            Online</strong></div>
+                                </td>
+                                <td>
+                                    <div class="client-contact"><span>Ana López</span><span
+                                            class="contact-sub">ana@saboronline.mx</span></div>
+                                </td>
+                                <td class="mono">TSO-220115-GH4</td>
+                                <td><span class="tag amber">Tienda Online</span></td>
+                                <td>CDMX</td>
+                                <td class="mono">$15,300</td>
+                                <td><span class="status-pill ok-pill"><i data-lucide="check-circle"
+                                            style="width:12px;height:12px"></i> Activo</span></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"
+                                            onclick="openModal('modalCliente')"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver detalle" onclick="openModal('modalClienteDetail')"><i
+                                                data-lucide="eye"></i></button><button class="icon-btn-sm"
+                                            title="Eliminar"><i data-lucide="trash-2"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="building-2"
+                                            style="width:16px;height:16px;color:var(--peanut)"></i> <strong>Mercado
+                                            Orgánico GDL</strong></div>
+                                </td>
+                                <td>
+                                    <div class="client-contact"><span>Roberto Sánchez</span><span
+                                            class="contact-sub">roberto@mercadoorganico.mx</span></div>
+                                </td>
+                                <td class="mono">MOG-200901-IJ5</td>
+                                <td><span class="tag green">Mayorista</span></td>
+                                <td>Guadalajara</td>
+                                <td class="mono">$12,700</td>
+                                <td><span class="status-pill ok-pill"><i data-lucide="check-circle"
+                                            style="width:12px;height:12px"></i> Activo</span></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"
+                                            onclick="openModal('modalCliente')"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver detalle" onclick="openModal('modalClienteDetail')"><i
+                                                data-lucide="eye"></i></button><button class="icon-btn-sm"
+                                            title="Eliminar"><i data-lucide="trash-2"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="store"
+                                            style="width:16px;height:16px;color:var(--text-3)"></i> <strong>Mini Super
+                                            La Esquina</strong></div>
+                                </td>
+                                <td>
+                                    <div class="client-contact"><span>Luis Torres</span><span
+                                            class="contact-sub">luis.torres@gmail.com</span></div>
+                                </td>
+                                <td class="mono">MSE-210610-KL6</td>
+                                <td><span class="tag blue">Minorista</span></td>
+                                <td>Culiacán</td>
+                                <td class="mono">$0</td>
+                                <td><span class="status-pill warn"><i data-lucide="pause-circle"
+                                            style="width:12px;height:12px"></i> Inactivo</span></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"
+                                            onclick="openModal('modalCliente')"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver detalle" onclick="openModal('modalClienteDetail')"><i
+                                                data-lucide="eye"></i></button><button class="icon-btn-sm"
+                                            title="Eliminar"><i data-lucide="trash-2"></i></button></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== COMPRAS ==================== -->
+        <section class="page" id="page-compras">
+            <div class="page-head-row">
+                <div>
+                    <h1>Órdenes de Compra</h1>
+                    <p class="sub">Gestiona los pedidos de materia prima y empaque a proveedores.</p>
+                </div>
+                <button class="btn-primary" onclick="openModal('modalCompra')"><i data-lucide="plus"></i> Nueva
+                    Orden</button>
+            </div>
+
+            <div class="toolbar">
+                <div class="filter-group">
+                    <div class="select-wrap"><i data-lucide="filter" style="width:14px;height:14px"></i><select>
+                            <option>Todos los estados</option>
+                            <option>Borrador</option>
+                            <option>En Tránsito</option>
+                            <option>Recibido Parcial</option>
+                            <option>Completado</option>
+                        </select></div>
+                    <div class="select-wrap"><i data-lucide="truck" style="width:14px;height:14px"></i><select>
+                            <option>Todos los proveedores</option>
+                            <option>Productores Cerro Agudo</option>
+                            <option>Distribuidora Nacional</option>
+                            <option>Empaques de México</option>
+                        </select></div>
+                </div>
+                <div class="search-inline"><i data-lucide="search" style="width:14px;height:14px"></i><input
+                        placeholder="Buscar por OC, proveedor o artículo..."></div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="kpi-row" style="margin-bottom:20px">
+                <div class="kpi" data-color="blue">
+                    <div class="kpi-icon-wrap"><i data-lucide="shopping-cart"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Órdenes Abiertas</span>
+                        <div class="kpi-val">4</div>
+                        <span class="kpi-delta neutral"><i data-lucide="minus" style="width:14px;height:14px"></i>
+                            Esperando entrega</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="amber">
+                    <div class="kpi-icon-wrap"><i data-lucide="banknote"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Monto en Tránsito</span>
+                        <div class="kpi-val">$84,300</div>
+                        <span class="kpi-delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> 5%
+                            vs mes pasado</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="green">
+                    <div class="kpi-icon-wrap"><i data-lucide="package-check"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Recibido (Mes)</span>
+                        <div class="kpi-val">12</div>
+                        <span class="kpi-delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i>
+                            Órdenes completadas</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="red">
+                    <div class="kpi-icon-wrap"><i data-lucide="clock"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Entregas Atrasadas</span>
+                        <div class="kpi-val">1</div>
+                        <span class="kpi-delta down"><i data-lucide="trending-down" style="width:14px;height:14px"></i>
+                            Requiere atención</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card no-pad">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>OC No.</th>
+                                <th>Proveedor</th>
+                                <th>Fecha Requerida</th>
+                                <th>Monto Total</th>
+                                <th>Artículos</th>
+                                <th>Estado</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="mono">OC-2602-01</td>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="wheat"
+                                            style="width:16px;height:16px;color:var(--peanut)"></i> <strong>Productores
+                                            Cerro Agudo</strong></div>
+                                </td>
+                                <td>28/02/2026</td>
+                                <td class="mono">$64,000.00</td>
+                                <td><span class="tag gray">1 partida (2,000 kg)</span></td>
+                                <td><span class="status-pill warn"><i data-lucide="truck"
+                                            style="width:12px;height:12px"></i> En Tránsito</span></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver detalle" onclick="openModal('modalCompraDetail')"><i
+                                                data-lucide="eye"></i></button><button class="icon-btn-sm"
+                                            title="Recibir"><i data-lucide="arrow-down-to-line"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="mono">OC-2602-02</td>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="package"
+                                            style="width:16px;height:16px;color:var(--purple)"></i> <strong>Empaques de
+                                            México</strong></div>
+                                </td>
+                                <td style="color:var(--red)"><i data-lucide="alert-circle"
+                                        style="width:12px;height:12px;display:inline-block;vertical-align:-2px"></i>
+                                    24/02/2026</td>
+                                <td class="mono">$12,500.00</td>
+                                <td><span class="tag gray">2 partidas (1,000 pzs)</span></td>
+                                <td><span class="status-pill critical"><i data-lucide="clock"
+                                            style="width:12px;height:12px"></i> Atrasado</span></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver detalle" onclick="openModal('modalCompraDetail')"><i
+                                                data-lucide="eye"></i></button><button class="icon-btn-sm"
+                                            title="Recibir"><i data-lucide="arrow-down-to-line"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="mono">OC-2602-03</td>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="droplets"
+                                            style="width:16px;height:16px;color:var(--blue)"></i> <strong>Distribuidora
+                                            Nacional</strong></div>
+                                </td>
+                                <td>05/03/2026</td>
+                                <td class="mono">$7,800.00</td>
+                                <td><span class="tag gray">3 partidas</span></td>
+                                <td><span class="status-pill neutral"><i data-lucide="file-edit"
+                                            style="width:12px;height:12px"></i> Borrador</span></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Editar"><i
+                                                data-lucide="pencil"></i></button><button class="icon-btn-sm"
+                                            title="Ver detalle" onclick="openModal('modalCompraDetail')"><i
+                                                data-lucide="eye"></i></button><button class="icon-btn-sm"
+                                            title="Eliminar"><i data-lucide="trash-2"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="mono">OC-2601-14</td>
+                                <td>
+                                    <div class="cell-product"><i data-lucide="wheat"
+                                            style="width:16px;height:16px;color:var(--peanut)"></i> <strong>Productores
+                                            Cerro Agudo</strong></div>
+                                </td>
+                                <td>15/01/2026</td>
+                                <td class="mono">$32,000.00</td>
+                                <td><span class="tag gray">1 partida (1,000 kg)</span></td>
+                                <td><span class="status-pill ok-pill"><i data-lucide="check-circle"
+                                            style="width:12px;height:12px"></i> Completado</span></td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Ver detalle"
+                                            onclick="openModal('modalCompraDetail')"><i data-lucide="eye"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PROVEEDORES ==================== -->
+        <section class="page" id="page-proveedores">
+            <div class="page-head-row">
+                <div>
+                    <h1>Proveedores y Agricultores</h1>
+                    <p class="sub">Gestiona tu padrón de agricultores, historial de compras y cuentas por pagar.</p>
+                </div>
+                <button class="btn-primary"><i data-lucide="tractor"></i> Nuevo Proveedor</button>
+            </div>
+
+            <div class="kpi-row" style="margin-bottom: 24px;">
+                <div class="kpi" data-color="blue">
+                    <div class="kpi-icon-wrap"><i data-lucide="tractor"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Agricultores Activos</span>
+                        <div class="kpi-val">14</div>
+                    </div>
+                </div>
+                <div class="kpi" data-color="green">
+                    <div class="kpi-icon-wrap"><i data-lucide="scale"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Volumen Comprado (Temp.)</span>
+                        <div class="kpi-val">840 <small>t</small></div>
+                    </div>
+                </div>
+                <div class="kpi" data-color="amber">
+                    <div class="kpi-icon-wrap"><i data-lucide="banknote"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Precio Promedio</span>
+                        <div class="kpi-val">$11.20 <small>/kg</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card no-pad">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre / RFC</th>
+                                <th>Ubicación</th>
+                                <th>Última Entrega</th>
+                                <th>Volumen Acumulado</th>
+                                <th>Saldo Pendiente</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Productores de la Costa</strong><br><small
+                                        style="color:var(--text-3)">PRO-892312-C</small></td>
+                                <td>Cerro Agudo, Sin.</td>
+                                <td>26/02/2026</td>
+                                <td class="mono">240.5 t</td>
+                                <td class="mono" style="color:var(--red)">$45,000.00</td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Ver Detalle"><i
+                                                data-lucide="eye"></i></button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Agrícola del Sur</strong><br><small
+                                        style="color:var(--text-3)">AGR-928172-S</small></td>
+                                <td>La Ilusión, Sin.</td>
+                                <td>24/02/2026</td>
+                                <td class="mono">180.0 t</td>
+                                <td class="mono" style="color:var(--text-2)">$0.00</td>
+                                <td>
+                                    <div class="row-actions"><button class="icon-btn-sm" title="Ver Detalle"><i
+                                                data-lucide="eye"></i></button></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BÁSCULA ==================== -->
+        <section class="page" id="page-bascula">
+            <div class="page-head-row">
+                <div>
+                    <h1>Báscula y Recepción</h1>
+                    <p class="sub">Registra pesadas, captura información de los agricultores e imprime tickets.</p>
+                </div>
+                <button class="btn-primary" onclick="openModal('modalTicket')"><i data-lucide="receipt"></i> Nuevo
+                    Ticket</button>
+            </div>
+
+            <div class="kpi-row" style="margin-bottom: 24px;">
+                <div class="kpi" data-color="blue">
+                    <div class="kpi-icon-wrap"><i data-lucide="truck"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Camiones Hoy</span>
+                        <div class="kpi-val">12</div>
+                        <span class="kpi-delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> 4 en
+                            proceso</span>
+                    </div>
+                </div>
+                <div class="kpi" data-color="green">
+                    <div class="kpi-icon-wrap"><i data-lucide="scale"></i></div>
+                    <div class="kpi-body">
+                        <span class="kpi-label">Toneladas Recibidas (Día)</span>
+                        <div class="kpi-val">240 <small>t</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2-1">
+                <div class="card no-pad">
+                    <div class="card-head" style="padding: 16px 20px;">
+                        <h3><i data-lucide="clock" style="width:18px;height:18px"></i> Pesadas en Proceso</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Folio</th>
+                                    <th>Agricultor / Proveedor</th>
+                                    <th>Entrada</th>
+                                    <th>Peso Bruto</th>
+                                    <th>Estado / Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="mono">TK-0840</td>
+                                    <td><strong>Productores de la Costa</strong><br><small
+                                            style="color:var(--text-3)">Placas: UZ-1234-A</small></td>
+                                    <td>08:15 AM</td>
+                                    <td class="mono">42,500 kg</td>
+                                    <td>
+                                        <button class="btn-secondary" style="font-size: 11px; padding: 4px 8px;"><i
+                                                data-lucide="scale" style="width:12px;height:12px"></i> Capturar
+                                            Tara</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="mono">TK-0841</td>
+                                    <td><strong>Agrícola del Sur</strong><br><small style="color:var(--text-3)">Placas:
+                                            BC-9876-S</small></td>
+                                    <td>09:02 AM</td>
+                                    <td class="mono">38,200 kg</td>
+                                    <td>
+                                        <button class="btn-secondary" style="font-size: 11px; padding: 4px 8px;"><i
+                                                data-lucide="scale" style="width:12px;height:12px"></i> Capturar
+                                            Tara</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i data-lucide="printer" style="width:18px;height:18px"></i> Últimos Tickets (Listos)</h3>
+                    </div>
+                    <div class="checklist">
+                        <div class="check-item ok" style="grid-template-columns: auto 1fr;">
+                            <i data-lucide="check-circle" style="width:16px;height:16px"></i>
+                            <div>
+                                <span style="font-weight: 500;">TK-0839 - Juan Pérez</span>
+                                <div style="font-size: 12px; color: var(--text-2); margin-top:2px;">Neto: 22,400 kg | <a
+                                        href="#" style="color:var(--peanut-500);text-decoration:none;"><i
+                                            data-lucide="printer"
+                                            style="width:10px;height:10px;display:inline-block;"></i> Imprimir
+                                        Recibo</a></div>
+                            </div>
+                        </div>
+                        <div class="check-item ok" style="grid-template-columns: auto 1fr;">
+                            <i data-lucide="check-circle" style="width:16px;height:16px"></i>
+                            <div>
+                                <span style="font-weight: 500;">TK-0838 - Ejido El Dorado</span>
+                                <div style="font-size: 12px; color: var(--text-2); margin-top:2px;">Neto: 18,900 kg | <a
+                                        href="#" style="color:var(--peanut-500);text-decoration:none;"><i
+                                            data-lucide="printer"
+                                            style="width:10px;height:10px;display:inline-block;"></i> Imprimir
+                                        Recibo</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== AVANCE B2B ==================== -->
+        <section class="page" id="page-avance">
+            <div class="page-head-row">
+                <div>
+                    <h1>Avance de Producción B2B</h1>
+                    <p class="sub">Monitor en tiempo real de los requerimientos y compromisos por cliente.</p>
+                </div>
+                <div class="toolbar">
+                    <div class="select-wrap" style="transform:none!important">
+                        <i data-lucide="filter" style="width:14px;height:14px"></i>
+                        <select>
+                            <option>Todos los clientes</option>
+                            <option>Mayoristas Importantes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bom-grid" style="grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));">
+                <!-- Cliente 1 -->
+                <div class="bom-card" style="padding-bottom: 20px;">
+                    <div class="bom-top">
+                        <span class="tag green">Abarrotes Don Pepe</span>
+                        <div class="status-pill ok-pill" style="font-size: 11px;"><i data-lucide="clock"
+                                style="width:12px;height:12px"></i> Ontime</div>
+                    </div>
+                    <h3>Pedido Mensual <span style="font-weight: 400; color: var(--text-3); font-size: 14px;">(Entregar:
+                            05 Mar)</span></h3>
+
+                    <div style="margin-top: 16px; display:flex; flex-direction: column; gap: 12px;">
+
+                        <div>
+                            <div
+                                style="display:flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+                                <span><i data-lucide="package"
+                                        style="width:14px;height:14px;vertical-align:-2px;color:var(--text-3)"></i>
+                                    Crema Maní 350g</span>
+                                <strong>80 / 100 pzs</strong>
+                            </div>
+                            <div class="stock-bar" style="height: 6px;">
+                                <div class="stock-fill" style="--w:80%; --clr:var(--green)"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div
+                                style="display:flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+                                <span><i data-lucide="package"
+                                        style="width:14px;height:14px;vertical-align:-2px;color:var(--text-3)"></i>
+                                    Cacahuate Tostado 10kg</span>
+                                <strong>10 / 25 pzs</strong>
+                            </div>
+                            <div class="stock-bar" style="height: 6px;">
+                                <div class="stock-fill" style="--w:40%; --clr:var(--amber)"></div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="margin-top: 8px; border-top: 1px solid var(--border); padding-top: 12px; display: flex; justify-content: space-between; align-items:center;">
+                            <span style="font-size:12px; color:var(--text-2);">Avance Global:
+                                <strong>60%</strong></span>
+                            <button class="btn-ghost" style="padding: 4px 8px; font-size: 11px;"><i
+                                    data-lucide="mail"></i> Notificar Cliente</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cliente 2 -->
+                <div class="bom-card" style="padding-bottom: 20px;">
+                    <div class="bom-top">
+                        <span class="tag purple">Distribuidora del Pacífico</span>
+                        <div class="status-pill warn" style="font-size: 11px;"><i data-lucide="alert-triangle"
+                                style="width:12px;height:12px"></i> Riesgo Leve</div>
+                    </div>
+                    <h3>Reposición Urgente <span
+                            style="font-weight: 400; color: var(--text-3); font-size: 14px;">(Entregar: 28 Feb)</span>
+                    </h3>
+
+                    <div style="margin-top: 16px; display:flex; flex-direction: column; gap: 12px;">
+
+                        <div>
+                            <div
+                                style="display:flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+                                <span><i data-lucide="package"
+                                        style="width:14px;height:14px;vertical-align:-2px;color:var(--text-3)"></i>
+                                    Mazapán Clásico 25g</span>
+                                <strong style="color: var(--red);">200 / 1,000 pzs</strong>
+                            </div>
+                            <div class="stock-bar" style="height: 6px;">
+                                <div class="stock-fill" style="--w:20%; --clr:var(--red)"></div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="margin-top: 8px; border-top: 1px solid var(--border); padding-top: 12px; display: flex; justify-content: space-between; align-items:center;">
+                            <span style="font-size:12px; color:var(--text-2);">Avance Global:
+                                <strong>20%</strong></span>
+                            <span
+                                style="font-size:11px; background:var(--red); color:#fff; padding: 2px 6px; border-radius:4px;">Cuello
+                                de botella (Empaque)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cliente 3 -->
+                <div class="bom-card" style="padding-bottom: 20px; opacity: 0.8;">
+                    <div class="bom-top">
+                        <span class="tag gray">Mercado Orgánico GDL</span>
+                        <div class="status-pill ok-pill" style="font-size: 11px; background:transparent"><i
+                                data-lucide="check-circle-2" style="width:12px;height:12px"></i> Completado</div>
+                    </div>
+                    <h3>Pedido Semanal <span style="font-weight: 400; color: var(--text-3); font-size: 14px;">(Entregar:
+                            24 Feb)</span></h3>
+
+                    <div style="margin-top: 16px; display:flex; flex-direction: column; gap: 12px;">
+
+                        <div>
+                            <div
+                                style="display:flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+                                <span><i data-lucide="package"
+                                        style="width:14px;height:14px;vertical-align:-2px;color:var(--text-3)"></i>
+                                    Crema Maní Natural 350g</span>
+                                <strong>50 / 50 pzs</strong>
+                            </div>
+                            <div class="stock-bar" style="height: 6px;">
+                                <div class="stock-fill" style="--w:100%; --clr:var(--green)"></div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="margin-top: 8px; border-top: 1px solid var(--border); padding-top: 12px; display: flex; justify-content: space-between; align-items:center;">
+                            <span style="font-size:12px; color:var(--text-2);">Avance Global:
+                                <strong>100%</strong></span>
+                            <button class="btn-success" style="padding: 4px 8px; font-size: 11px;"><i
+                                    data-lucide="truck"></i> Asignar Flete</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- New Article -->
+    <div class="modal-backdrop" id="modalArticulo" onclick="closeModal(event,'modalArticulo')">
+        <div class="modal modal-lg" onclick="event.stopPropagation()">
+            <div class="modal-top">
+                <h2><i data-lucide="package-plus" style="width:20px;height:20px"></i> Nuevo Artículo</h2><button
+                    class="modal-close" onclick="closeModalDirect('modalArticulo')"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="field-row">
+                    <div class="field"><label>SKU</label><input type="text" placeholder="MP-004"></div>
+                    <div class="field"><label>Nombre</label><input type="text" placeholder="Harina de cacahuate"></div>
+                </div>
+                <div class="field-row">
+                    <div class="field"><label>Tipo</label><select>
+                            <option>Materia Prima</option>
+                            <option>Empaque</option>
+                            <option>Sub-ensamble</option>
+                            <option selected>Producto Terminado</option>
+                        </select></div>
+                    <div class="field"><label>Unidad</label><select>
+                            <option>Kilogramos (kg)</option>
+                            <option selected>Piezas (pza)</option>
+                            <option>Litros (L)</option>
+                        </select></div>
+                </div>
+                <div class="field-row">
+                    <div class="field"><label>Costo Estimado</label><input type="number" placeholder="$0.00"></div>
+                    <div class="field"><label>Stock Mínimo</label><input type="number" placeholder="0"></div>
+                </div>
+
+                <div class="preview-box" style="margin-top: 16px; margin-bottom: 16px;">
+                    <h4><i data-lucide="tag" style="width:16px;height:16px"></i> Configuración de Precios de Venta</h4>
+
+                    <div class="field-row" style="margin-top: 12px;">
+                        <div class="field"><label>Menudeo (Precio Base)</label><input type="number" placeholder="$0.00">
+                        </div>
+                        <div class="field"><label>Aplica desde (uds)</label><input type="number" value="1" disabled>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field"><label>Medio Mayoreo</label><input type="number" placeholder="$0.00"></div>
+                        <div class="field"><label>A partir de (uds)</label><input type="number" placeholder="Ej: 12">
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field"><label>Mayoreo</label><input type="number" placeholder="$0.00"></div>
+                        <div class="field"><label>A partir de (uds)</label><input type="number" placeholder="Ej: 50">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field"><label>Proveedor Secundario (si aplica)</label><select>
+                        <option>Seleccionar...</option>
+                        <option>Productores Cerro Agudo</option>
+                        <option>Distribuidora Nacional</option>
+                    </select></div>
+                <div class="field"><label>Notas</label><textarea placeholder="Observaciones..."></textarea></div>
+            </div>
+            <div class="modal-foot"><button class="btn-ghost"
+                    onclick="closeModalDirect('modalArticulo')">Cancelar</button><button class="btn-primary"><i
+                        data-lucide="save" style="width:14px;height:14px"></i> Guardar</button></div>
+        </div>
+    </div>
+
+    <!-- Entrada Almacén -->
+    <div class="modal-backdrop" id="modalEntrada" onclick="closeModal(event,'modalEntrada')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-top">
+                <h2><i data-lucide="arrow-down-to-line" style="width:20px;height:20px"></i> Registrar Entrada</h2>
+                <button class="modal-close" onclick="closeModalDirect('modalEntrada')"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="field-row">
+                    <div class="field"><label>Artículo</label><select>
+                            <option>Seleccionar...</option>
+                            <option>MP-001 Cacahuate crudo</option>
+                            <option>MP-002 Azúcar estándar</option>
+                        </select></div>
+                    <div class="field"><label>Cantidad</label><input type="number" placeholder="0"></div>
+                </div>
+                <div class="field-row">
+                    <div class="field"><label>No. de Lote</label><input type="text" placeholder="LOT-DDMM-X"></div>
+                    <div class="field"><label>Caducidad</label><input type="date"></div>
+                </div>
+                <div class="field"><label>Proveedor</label><select>
+                        <option>Productores Cerro Agudo</option>
+                        <option>Distribuidora Nacional</option>
+                    </select></div>
+                <div class="field"><label>Factura / Ref.</label><input type="text" placeholder="No. de factura"></div>
+            </div>
+            <div class="modal-foot"><button class="btn-ghost"
+                    onclick="closeModalDirect('modalEntrada')">Cancelar</button><button class="btn-primary"><i
+                        data-lucide="save" style="width:14px;height:14px"></i> Registrar</button></div>
+        </div>
+    </div>
+
+    <!-- Nueva Orden -->
+    <div class="modal-backdrop" id="modalOrden" onclick="closeModal(event,'modalOrden')">
+        <div class="modal modal-lg" onclick="event.stopPropagation()">
+            <div class="modal-top">
+                <h2><i data-lucide="factory" style="width:20px;height:20px"></i> Nueva Orden de Producción</h2><button
+                    class="modal-close" onclick="closeModalDirect('modalOrden')"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="field-row">
+                    <div class="field"><label>Receta</label><select>
+                            <option>Seleccionar...</option>
+                            <option>Cacahuate Tostado (100 kg)</option>
+                            <option>Crema de Maní 350g (50 frascos)</option>
+                            <option>Mazapán Clásico (1,000 pzs)</option>
+                        </select></div>
+                    <div class="field"><label>Multiplicador</label><input type="number" value="1" min="1"></div>
+                </div>
+                <div class="field-row">
+                    <div class="field"><label>Cliente (Destino)</label><select>
+                            <option>Para Inventario (General)</option>
+                            <option>Abarrotes Don Pepe</option>
+                            <option>Super Natural MZT</option>
+                            <option>Distribuidora del Pacífico</option>
+                        </select></div>
+                    <div class="field"><label>Fecha Requerida</label><input type="date"></div>
+                </div>
+                <div class="preview-box">
+                    <h4><i data-lucide="clipboard-check" style="width:16px;height:16px"></i> Verificación de Insumos
+                    </h4>
+                    <div class="preview-row ok"><i data-lucide="check-circle"
+                            style="width:14px;height:14px"></i><span>Cacahuate crudo</span><span class="mono">Req:
+                            102.04 kg</span><span class="ok-text">Disp: 2,450 kg ✓</span></div>
+                    <div class="preview-row warn"><i data-lucide="alert-triangle"
+                            style="width:14px;height:14px"></i><span>Merma estimada (2%)</span><span class="mono">2.04
+                            kg</span><span>Se registra automáticamente</span></div>
+                </div>
+                <div class="field"><label>Notas</label><textarea
+                        placeholder="Instrucciones para el operador..."></textarea></div>
+            </div>
+            <div class="modal-foot"><button class="btn-ghost"
+                    onclick="closeModalDirect('modalOrden')">Cancelar</button><button class="btn-primary"><i
+                        data-lucide="play" style="width:14px;height:14px"></i> Crear Orden</button></div>
+        </div>
+    </div>
+
+    <!-- BoM Detail -->
+    <div class="modal-backdrop" id="modalBomDetail" onclick="closeModal(event,'modalBomDetail')">
+        <div class="modal modal-lg" onclick="event.stopPropagation()">
+            <div class="modal-top">
+                <h2><i data-lucide="book-open" style="width:20px;height:20px"></i> Cacahuate Tostado</h2><button
+                    class="modal-close" onclick="closeModalDirect('modalBomDetail')"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-grid">
+                    <div class="detail-left">
+                        <div class="detail-field"><label>Tipo</label><span class="tag amber">Sub-ensamble</span></div>
+                        <div class="detail-field"><label>Rendimiento</label><span>100 kg por lote</span></div>
+                        <div class="detail-field"><label>Estado</label><span class="status-pill ok-pill">Activa</span>
+                        </div>
+                    </div>
+                    <div class="detail-right">
+                        <h4><i data-lucide="calculator" style="width:14px;height:14px"></i> Costeo por Lote</h4>
+                        <div class="cost-row"><span>Cacahuate crudo (102.04 kg × $32.00)</span><span
+                                class="mono">$3,265.28</span></div>
+                        <div class="cost-row total"><span>Costo Total</span><span class="mono">$3,265.28</span></div>
+                        <div class="cost-row"><span>Costo por kg</span><span class="mono">$33.32/kg</span></div>
+                    </div>
+                </div>
+                <div class="tree-box">
+                    <h4><i data-lucide="git-branch" style="width:14px;height:14px"></i> Árbol de Componentes</h4>
+                    <div class="tree">
+                        <div class="tree-root"><i data-lucide="circle"
+                                style="width:14px;height:14px;color:var(--peanut)"></i> Cacahuate Tostado — 100 kg</div>
+                        <div class="tree-child"><i data-lucide="corner-down-right"
+                                style="width:14px;height:14px;opacity:.4"></i><i data-lucide="circle-dot"
+                                style="width:14px;height:14px;color:var(--blue)"></i> Cacahuate crudo — 102.04 kg <span
+                                class="merma-tag">Merma: 2%</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-foot"><button class="btn-ghost"
+                    onclick="closeModalDirect('modalBomDetail')">Cerrar</button><button class="btn-primary"><i
+                        data-lucide="pencil" style="width:14px;height:14px"></i> Editar Receta</button></div>
+        </div>
+    </div>
+
+    <!-- Nuevo / Editar Cliente -->
+    <div class="modal-backdrop" id="modalCliente" onclick="closeModal(event,'modalCliente')">
+        <div class="modal modal-lg" onclick="event.stopPropagation()">
+            <div class="modal-top">
+                <h2><i data-lucide="user-plus" style="width:20px;height:20px"></i> Nuevo Cliente</h2>
+                <button class="modal-close" onclick="closeModalDirect('modalCliente')"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <h4
+                    style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">
+                    <i data-lucide="building-2" style="width:14px;height:14px"></i> Datos de la Empresa
+                </h4>
+                <div class="field-row">
+                    <div class="field"><label>Nombre / Razón Social</label><input type="text"
+                            placeholder="Abarrotes Don Pepe S.A. de C.V."></div>
+                    <div class="field"><label>RFC</label><input type="text" placeholder="XXX-XXXXXX-XX0"></div>
+                </div>
+                <div class="field-row">
+                    <div class="field"><label>Tipo de Cliente</label><select>
+                            <option>Seleccionar...</option>
+                            <option>Mayorista</option>
+                            <option>Minorista</option>
+                            <option>Distribuidor</option>
+                            <option>Tienda Online</option>
+                        </select></div>
+                    <div class="field"><label>Estado</label><select>
+                            <option>Activo</option>
+                            <option>Inactivo</option>
+                        </select></div>
+                </div>
+
+                <h4
+                    style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin:20px 0 12px">
+                    <i data-lucide="contact" style="width:14px;height:14px"></i> Contacto Principal
+                </h4>
+                <div class="field-row">
+                    <div class="field"><label>Nombre Contacto</label><input type="text" placeholder="José Ramírez">
+                    </div>
+                    <div class="field"><label>Puesto</label><input type="text" placeholder="Gerente de Compras"></div>
+                </div>
+                <div class="field-row">
+                    <div class="field"><label>Teléfono</label><input type="tel" placeholder="(667) 123-4567"></div>
+                    <div class="field"><label>Email</label><input type="email" placeholder="contacto@empresa.mx"></div>
+                </div>
+
+                <h4
+                    style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin:20px 0 12px">
+                    <i data-lucide="map-pin" style="width:14px;height:14px"></i> Dirección
+                </h4>
+                <div class="field"><label>Dirección</label><input type="text" placeholder="Calle y número"></div>
+                <div class="field-row">
+                    <div class="field"><label>Ciudad</label><input type="text" placeholder="Culiacán"></div>
+                    <div class="field"><label>Estado</label><input type="text" placeholder="Sinaloa"></div>
+                    <div class="field"><label>C.P.</label><input type="text" placeholder="80000"></div>
+                </div>
+
+                <h4
+                    style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin:20px 0 12px">
+                    <i data-lucide="receipt" style="width:14px;height:14px"></i> Condiciones Comerciales
+                </h4>
+                <div class="field-row">
+                    <div class="field"><label>Días de Crédito</label><select>
+                            <option>Contado</option>
+                            <option>15 días</option>
+                            <option>30 días</option>
+                            <option>45 días</option>
+                            <option>60 días</option>
+                        </select></div>
+                    <div class="field"><label>Límite de Crédito</label><input type="number" placeholder="$0.00"></div>
+                </div>
+                <div class="field"><label>Notas</label><textarea placeholder="Observaciones del cliente..."></textarea>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn-ghost" onclick="closeModalDirect('modalCliente')">Cancelar</button>
+                <button class="btn-primary"><i data-lucide="save" style="width:14px;height:14px"></i> Guardar
+                    Cliente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalle Cliente -->
+    <div class="modal-backdrop" id="modalClienteDetail" onclick="closeModal(event,'modalClienteDetail')">
+        <div class="modal modal-lg" onclick="event.stopPropagation()">
+            <div class="modal-top">
+                <h2><i data-lucide="user" style="width:20px;height:20px"></i> Abarrotes Don Pepe</h2>
+                <button class="modal-close" onclick="closeModalDirect('modalClienteDetail')"><i
+                        data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-grid">
+                    <div class="detail-left">
+                        <div class="detail-field"><label>RFC</label><span class="mono">DPE-210315-AB1</span></div>
+                        <div class="detail-field"><label>Tipo</label><span class="tag green">Mayorista</span></div>
+                        <div class="detail-field"><label>Estado</label><span class="status-pill ok-pill">Activo</span>
+                        </div>
+                        <div class="detail-field"><label>Ciudad</label><span>Culiacán, Sinaloa</span></div>
+                        <div class="detail-field"><label>Crédito</label><span>30 días — Límite $50,000</span></div>
+                    </div>
+                    <div class="detail-right">
+                        <h4><i data-lucide="trending-up" style="width:14px;height:14px"></i> Resumen de Ventas</h4>
+                        <div class="cost-row"><span>Ventas este mes</span><span class="mono">$42,500</span></div>
+                        <div class="cost-row"><span>Ventas último trimestre</span><span class="mono">$118,750</span>
+                        </div>
+                        <div class="cost-row"><span>Saldo pendiente</span><span class="mono"
+                                style="color:var(--amber)">$12,400</span></div>
+                        <div class="cost-row total"><span>Ventas acumuladas</span><span class="mono">$485,200</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview-box">
+                    <h4><i data-lucide="clock" style="width:16px;height:16px"></i> Últimos Pedidos</h4>
+                    <div class="preview-row ok"><i data-lucide="check-circle"
+                            style="width:14px;height:14px"></i><span>Pedido #1045</span><span class="mono">80 pzs Crema
+                            350g</span><span class="ok-text">$3,600 — 24/02</span></div>
+                    <div class="preview-row ok"><i data-lucide="check-circle"
+                            style="width:14px;height:14px"></i><span>Pedido #1038</span><span class="mono">200 pzs
+                            Mazapán 25g</span><span class="ok-text">$700 — 18/02</span></div>
+                    <div class="preview-row ok"><i data-lucide="check-circle"
+                            style="width:14px;height:14px"></i><span>Pedido #1024</span><span class="mono">5 Cubetas
+                            10kg</span><span class="ok-text">$2,250 — 10/02</span></div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn-ghost" onclick="closeModalDirect('modalClienteDetail')">Cerrar</button>
+                <button class="btn-primary"
+                    onclick="closeModalDirect('modalClienteDetail');openModal('modalCliente')"><i data-lucide="pencil"
+                        style="width:14px;height:14px"></i> Editar Cliente</button>
+            </div>
+        </div>
+        <!-- Nueva Orden de Compra -->
+        <div class="modal-backdrop" id="modalCompra" onclick="closeModal(event,'modalCompra')">
+            <div class="modal modal-lg" onclick="event.stopPropagation()">
+                <div class="modal-top">
+                    <h2><i data-lucide="shopping-cart" style="width:20px;height:20px"></i> Nueva Orden de Compra</h2>
+                    <button class="modal-close" onclick="closeModalDirect('modalCompra')"><i
+                            data-lucide="x"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="field-row">
+                        <div class="field"><label>Proveedor</label><select>
+                                <option>Seleccionar...</option>
+                                <option>Productores Cerro Agudo</option>
+                                <option>Distribuidora Nacional</option>
+                                <option>Empaques de México</option>
+                            </select></div>
+                        <div class="field"><label>Fecha Requerida</label><input type="date"></div>
+                    </div>
+
+                    <h4
+                        style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin:20px 0 12px;display:flex;justify-content:space-between;align-items:center">
+                        <span><i data-lucide="list"
+                                style="width:14px;height:14px;display:inline-block;vertical-align:-2px"></i>
+                            Artículos</span>
+                        <button class="btn-ghost" style="padding:4px 8px;font-size:12px"><i data-lucide="plus"
+                                style="width:12px;height:12px"></i> Agregar Línea</button>
+                    </h4>
+
+                    <div class="table-wrap"
+                        style="box-shadow:inset 0 0 0 1px var(--surface-3);border-radius:12px;margin-bottom:16px;">
+                        <table style="margin:0">
+                            <thead style="background:var(--surface-2)">
+                                <tr>
+                                    <th>Artículo</th>
+                                    <th style="width:100px">Cantidad</th>
+                                    <th>Unidad</th>
+                                    <th style="width:120px">Costo Unit.</th>
+                                    <th>Total</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><select style="padding:4px 8px;height:30px;font-size:13px">
+                                            <option>Cacahuate crudo</option>
+                                            <option>Azúcar estándar</option>
+                                        </select></td>
+                                    <td><input type="number" value="1000"
+                                            style="padding:4px 8px;height:30px;font-size:13px"></td>
+                                    <td><span style="font-size:13px;color:var(--text-3)">kg</span></td>
+                                    <td><input type="number" value="32.00"
+                                            style="padding:4px 8px;height:30px;font-size:13px"></td>
+                                    <td><span class="mono" style="font-size:13px">$32,000.00</span></td>
+                                    <td><button class="icon-btn-sm" title="Eliminar"><i
+                                                data-lucide="trash-2"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="display:flex;justify-content:flex-end;margin-bottom:24px">
+                        <div style="background:var(--surface-2);padding:16px;border-radius:12px;width:300px">
+                            <div
+                                style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;color:var(--text-2)">
+                                <span>Subtotal:</span><span class="mono">$32,000.00</span>
+                            </div>
+                            <div
+                                style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:14px;color:var(--text-2)">
+                                <span>IVA (16%):</span><span class="mono">$5,120.00</span>
+                            </div>
+                            <div
+                                style="display:flex;justify-content:space-between;font-size:16px;font-weight:600;color:var(--text);border-top:1px dashed var(--surface-4);padding-top:12px">
+                                <span>Total OC:</span><span class="mono">$37,120.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field"><label>Notas / Instrucciones de Entrega</label><textarea
+                            placeholder="Entregar en almacén principal por la mañana..."></textarea></div>
+                </div>
+                <div class="modal-foot">
+                    <button class="btn-ghost" onclick="closeModalDirect('modalCompra')">Cancelar</button>
+                    <div style="display:flex;gap:8px">
+                        <button class="btn-secondary"><i data-lucide="save" style="width:14px;height:14px"></i> Guardar
+                            Borrador</button>
+                        <button class="btn-primary"><i data-lucide="send" style="width:14px;height:14px"></i> Emitir
+                            OC</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detalle Orden de Compra -->
+        <div class="modal-backdrop" id="modalCompraDetail" onclick="closeModal(event,'modalCompraDetail')">
+            <div class="modal modal-lg" onclick="event.stopPropagation()">
+                <div class="modal-top">
+                    <h2><i data-lucide="shopping-cart" style="width:20px;height:20px"></i> Orden de Compra OC-2602-01
+                    </h2>
+                    <button class="modal-close" onclick="closeModalDirect('modalCompraDetail')"><i
+                            data-lucide="x"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="detail-grid">
+                        <div class="detail-left">
+                            <div class="detail-field"><label>Proveedor</label><span><strong>Productores Cerro
+                                        Agudo</strong></span></div>
+                            <div class="detail-field"><label>Estado</label><span class="status-pill warn"><i
+                                        data-lucide="truck" style="width:12px;height:12px"></i> En Tránsito</span></div>
+                            <div class="detail-field"><label>Fecha Emisión</label><span>18/02/2026</span></div>
+                            <div class="detail-field"><label>Fecha Requerida</label><span>28/02/2026</span></div>
+                        </div>
+                        <div class="detail-right">
+                            <h4><i data-lucide="calculator" style="width:14px;height:14px"></i> Resumen de Montos</h4>
+                            <div class="cost-row"><span>Subtotal</span><span class="mono">$64,000.00</span></div>
+                            <div class="cost-row"><span>IVA (16%)</span><span class="mono">$10,240.00</span></div>
+                            <div class="cost-row total"><span>Total de la Orden</span><span
+                                    class="mono">$74,240.00</span></div>
+                        </div>
+                    </div>
+
+                    <h4
+                        style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin:24px 0 12px">
+                        <i data-lucide="list-checks" style="width:14px;height:14px"></i> Artículos Solicitados
+                    </h4>
+                    <div class="table-wrap" style="box-shadow:inset 0 0 0 1px var(--surface-3);border-radius:12px;">
+                        <table style="margin:0">
+                            <thead style="background:var(--surface-2)">
+                                <tr>
+                                    <th>SKU</th>
+                                    <th>Artículo</th>
+                                    <th>Cantidad</th>
+                                    <th>Recibido</th>
+                                    <th>Costo Unit.</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="mono text-table-sku">MP-001</td>
+                                    <td>Cacahuate crudo</td>
+                                    <td class="mono">2,000 kg</td>
+                                    <td><span class="tag gray">0 / 2,000</span></td>
+                                    <td class="mono">$32.00</td>
+                                    <td class="mono">$64,000.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button class="btn-ghost" onclick="closeModalDirect('modalCompraDetail')">Cerrar</button>
+                    <button class="btn-primary"
+                        onclick="closeModalDirect('modalCompraDetail');openModal('modalEntrada')"><i
+                            data-lucide="arrow-down-to-line" style="width:14px;height:14px"></i> Recibir
+                        Mercancía</button>
+                </div>
+            </div>
+
+            <!-- Nuevo Ticket de Báscula -->
+            <div class="modal-backdrop" id="modalTicket" onclick="closeModal(event,'modalTicket')">
+                <div class="modal modal-lg" onclick="event.stopPropagation()">
+                    <div class="modal-top">
+                        <h2><i data-lucide="receipt" style="width:20px;height:20px"></i> Nuevo Ticket de Recepción</h2>
+                        <button class="modal-close" onclick="closeModalDirect('modalTicket')"><i
+                                data-lucide="x"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <h4
+                            style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">
+                            <i data-lucide="user" style="width:14px;height:14px"></i> Datos del Proveedor
+                        </h4>
+                        <div class="field-row">
+                            <div class="field"><label>Agricultor / Proveedor</label>
+                                <select>
+                                    <option>Seleccionar...</option>
+                                    <option>Productores de la Costa</option>
+                                    <option>Agrícola del Sur</option>
+                                    <option>Ejido El Dorado</option>
+                                    <option>-- Nuevo Proveedor --</option>
+                                </select>
+                            </div>
+                            <div class="field"><label>Chofer</label><input type="text" placeholder="Nombre completo">
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field"><label>Placas Vehículo</label><input type="text"
+                                    placeholder="Ej. UZ-1234-A"></div>
+                            <div class="field"><label>Tipo de Vehículo</label>
+                                <select>
+                                    <option>Camión Torton</option>
+                                    <option>Tráiler (Caja Seca)</option>
+                                    <option>Camioneta 3.5t</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h4
+                            style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin:20px 0 12px">
+                            <i data-lucide="package" style="width:14px;height:14px"></i> Carga
+                        </h4>
+                        <div class="field-row">
+                            <div class="field"><label>Producto</label>
+                                <select>
+                                    <option>Cacahuate en Cáscara (Campo)</option>
+                                    <option>Cacahuate Limpio</option>
+                                </select>
+                            </div>
+                            <div class="field"><label>Humedad Estimada (%)</label><input type="number"
+                                    placeholder="Ej. 8%"></div>
+                        </div>
+
+                        <div style="background:var(--surface-2); padding: 16px; border-radius: 12px; margin-top: 16px;">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+                                <div class="field" style="margin-bottom:0; width: 45%;">
+                                    <label style="display:flex; justify-content:space-between;">
+                                        <span>Peso Bruto (Camión lleno)</span>
+                                        <button class="btn-ghost"
+                                            style="padding:0; font-size:11px; height:auto; color:var(--peanut-500)"><i
+                                                data-lucide="refresh-cw" style="width:10px;height:10px"></i> Leer
+                                            Báculo</button>
+                                    </label>
+                                    <div style="position:relative;">
+                                        <input type="number" placeholder="0"
+                                            style="font-size: 20px; font-weight:600; padding-right: 40px; text-align:right;">
+                                        <span
+                                            style="position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--text-3); font-weight:500;">kg</span>
+                                    </div>
+                                </div>
+
+                                <div
+                                    style="font-size: 24px; color: var(--text-3); font-weight: 300; padding-bottom: 8px;">
+                                    -</div>
+
+                                <div class="field" style="margin-bottom:0; width: 45%;">
+                                    <label style="display:flex; justify-content:space-between;">
+                                        <span>Peso Tara (Camión vacío)</span>
+                                    </label>
+                                    <div style="position:relative;">
+                                        <input type="number" placeholder="Pendiente..." disabled
+                                            style="font-size: 20px; font-weight:600; padding-right: 40px; text-align:right; background: rgba(0,0,0,0.02);">
+                                        <span
+                                            style="position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--text-3); font-weight:500;">kg</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                style="border-top:1px dashed var(--border-strong); margin-top: 16px; padding-top: 16px; display:flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 16px; font-weight: 500; color: var(--text-2);">Peso Neto de
+                                    Ingreso:</span>
+                                <span style="font-size: 24px; font-weight: 700; color: var(--green);">0 <small
+                                        style="font-size:16px; font-weight:500;">kg</small></span>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-foot">
+                        <button class="btn-ghost" onclick="closeModalDirect('modalTicket')">Cancelar</button>
+                        <button class="btn-primary"><i data-lucide="save" style="width:14px;height:14px"></i> Registrar
+                            Entrada (Bruto)</button>
+                    </div>
+                </div>
+            </div>
+
+            <script src="app.js"></script>
+</body>
+
+</html>
